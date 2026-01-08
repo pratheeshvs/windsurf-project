@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Design UI Validator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">AI READINESS CHECK</p>
+        <h1>Validate your shipped UI against the Figma source of truth.</h1>
+        <p class="lede">Upload a current implementation screenshot, supply Figma context, and receive a structured, explainable validation powered by GPT-4 Vision.</p>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card__label">POC scope</p>
+        <ul>
+          <li>Layout, spacing & hierarchy audits</li>
+          <li>Color & typography alignment</li>
+          <li>Structured JSON reporting</li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel--form">
+        <h2>Run a validation</h2>
+        <p class="panel__subtitle">All inputs are optional—defaults fall back to your environment variables.</p>
+
+        <form id="validationForm">
+          <div class="form-grid">
+            <label class="form-field">
+              <span>Figma API Key</span>
+              <input type="password" name="figmaApiKey" placeholder="figd_your_token" />
+            </label>
+            <label class="form-field">
+              <span>Figma File Key</span>
+              <input type="text" name="figmaFileKey" placeholder="iRq9Yl9nFe3asDzfP6lXrj" />
+            </label>
+            <label class="form-field">
+              <span>Node ID (optional)</span>
+              <input type="text" name="nodeId" placeholder="0:0" />
+            </label>
+          </div>
+
+          <div class="upload-field" id="dropZone">
+            <div>
+              <p class="upload-title">Screenshot (PNG)</p>
+              <p class="upload-hint">Drag & drop or browse. Max 10 MB. Leave empty to reuse the configured path.</p>
+            </div>
+            <label class="upload-button">
+              <input type="file" name="screenshot" accept="image/png,image/jpeg" />
+              <span>Choose file</span>
+            </label>
+          </div>
+
+          <div class="cta-group">
+            <button type="submit" class="primary">Validate UI</button>
+            <button type="button" id="useEnv" class="ghost">Use .env defaults</button>
+          </div>
+        </form>
+
+        <div class="status" id="statusPanel" hidden>
+          <span id="statusChip" class="chip">Processing</span>
+          <p id="statusMessage"></p>
+        </div>
+      </section>
+
+      <section class="panel panel--results" aria-live="polite">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Latest validation</p>
+            <h2 id="resultTitle">No runs yet</h2>
+          </div>
+          <div class="badge" id="scoreBadge" hidden>
+            <span>Score</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+        </div>
+
+        <div id="resultSummary" class="result-summary">
+          <p>Submit a validation to see structured findings. Results are persisted in <code>src/output/result.json</code>.</p>
+        </div>
+
+        <div id="issuesWrapper" class="issues" hidden>
+          <h3>Detected issues</h3>
+          <div id="issuesList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
